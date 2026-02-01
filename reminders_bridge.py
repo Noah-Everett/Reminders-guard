@@ -354,8 +354,7 @@ def main():
 
     def shutdown(signum=None, frame=None):
         print("\nShutting down...", file=sys.stderr)
-        server.shutdown()
-        sys.exit(0)
+        os._exit(0)
 
     signal.signal(signal.SIGINT, shutdown)
     signal.signal(signal.SIGTERM, shutdown)
